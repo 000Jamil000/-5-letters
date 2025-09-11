@@ -21,9 +21,11 @@ class WordEvaluator {
     // Сначала отмечаем точные совпадения (зеленые)
     for (int i = 0; i < AppConstants.wordLength; i++) {
       if (guessChars[i] == solutionChars[i]) {
+        final letter = guessChars[i];
         result[i] = LetterState.correct;
         solutionChars[i] = ''; // Убираем использованную букву
         guessChars[i] = ''; // Помечаем как обработанную
+        print('Точное совпадение: позиция $i, буква $letter');
       }
     }
 
@@ -38,6 +40,7 @@ class WordEvaluator {
       }
     }
 
+    print('Финальный результат оценки: $result');
     return result;
   }
 

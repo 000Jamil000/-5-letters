@@ -415,12 +415,15 @@ class Word5Bloc extends Bloc<Word5Event, Word5State> {
     print('Текущее слово: "$currentWord"');
 
     if (currentWord.length != 5) {
+      print('Слово не содержит 5 букв: "$currentWord" (${currentWord.length})');
       emit(currentState.copyWith(errorMessage: 'Слово должно содержать ровно 5 букв'));
       return;
     }
 
+    print('Проверяем слово в словаре: "$currentWord"');
     // Проверяем слово в словаре
     final isValid = await _dictionaryRepo.isValidWord(currentWord, currentState.session.locale);
+    print('Результат проверки слова: $isValid');
     if (!isValid) {
       // Проверяем, что именно не так со словом
       if (currentWord.length != 5) {
@@ -487,6 +490,8 @@ class Word5Bloc extends Bloc<Word5Event, Word5State> {
       final isWin = evaluation.every((letter) => letter.state == LetterState.correct);
       final isLose = newAttempts.length >= 6 && !isWin;
       print('Проверка результата: isWin=$isWin, isLose=$isLose');
+      print('Состояния букв: ${evaluation.map((l) => l.state).toList()}');
+      print('Все ли буквы правильные: ${evaluation.every((letter) => letter.state == LetterState.correct)}');
 
       if (isWin) {
         // Победа!
